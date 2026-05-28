@@ -52,7 +52,7 @@ function obtenerRazas() {
     return array_keys($datos['message'] ?? []);
 }
 
-// Si la petición es AJAX devolvemos JSON
+
 if (isset($_GET['raza']) && !empty($_GET['raza'])) {
     $datos = obtenerImagenRaza($_GET['raza']);
     header('Content-Type: application/json');
@@ -60,7 +60,7 @@ if (isset($_GET['raza']) && !empty($_GET['raza'])) {
     exit;
 }
 
-// Cargamos las razas para el autocompletado
+
 $razas = obtenerRazas();
 ?>
 <!DOCTYPE html>
@@ -216,7 +216,7 @@ $razas = obtenerRazas();
 <body>
 
     <header>
-        <div class="etiqueta">Dog CEO API · RA9_F</div>
+        <div class="etiqueta">Dog CEO API</div>
         <h1>Buscador de <span>Razas</span></h1>
         <div class="divisor"></div>
     </header>
@@ -236,13 +236,13 @@ $razas = obtenerRazas();
         const resultados  = document.getElementById('resultados');
         const sugerencias = document.getElementById('sugerencias');
 
-        // Razas disponibles desde PHP
+        
         const razas = <?= json_encode($razas) ?>;
 
         input.addEventListener('input', function () {
             const valor = input.value;
 
-            // Solo letras
+            
             const soloLetras = /^[a-zA-Z\s]*$/;
             if (!soloLetras.test(valor)) {
                 input.value = valor.slice(0, -1);
@@ -252,7 +252,7 @@ $razas = obtenerRazas();
                 error.textContent = '';
             }
 
-            // Autocompletado
+            
             if (valor.length >= 2) {
                 const filtradas = razas.filter(r => r.startsWith(valor.toLowerCase())).slice(0, 5);
                 if (filtradas.length > 0) {
@@ -268,7 +268,7 @@ $razas = obtenerRazas();
                 resultados.innerHTML = '';
             }
 
-            // Búsqueda automática si coincide exactamente
+            
             if (razas.includes(valor.toLowerCase())) {
                 buscarRaza(valor.toLowerCase());
             }

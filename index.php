@@ -144,7 +144,7 @@
 
     <div class="grid">
 
-        <!-- RA9_d -->
+        
         <div class="tarjeta">
             <div class="ra">RA9_D</div>
             <div class="icono">⬡</div>
@@ -153,7 +153,7 @@
             <a href="https://github.com/AlumnoAdrian/tarea9-daw" target="_blank" class="btn">Ver repositorio</a>
         </div>
 
-        <!-- RA9_f - Buscador de Razas -->
+        
         <div class="tarjeta">
             <div class="ra">RA9_F</div>
             <div class="icono">◈</div>
@@ -162,7 +162,7 @@
             <a href="perros.php" class="btn">Ver aplicación</a>
         </div>
 
-        <!-- RA9_h -->
+       
         <div class="tarjeta">
             <div class="ra">RA9_H</div>
             <div class="icono">◻</div>
